@@ -24,6 +24,17 @@ while True :
         format_dts = input("preciser le format : ")
         public = input("est elle public. repondre true pour vraie ou false pour faux : ")
 
+        #Q6
+        dataset = {
+            "nom" = nom,
+            "domaine" = domaine,
+            "lignes" = lignes,
+            "colonnes" = colonnes,
+            "taille_Mo" = taille_Mo,
+            "format_dts" = format_dts,
+            "public" = public,
+        }
+
         #Q4
         print ("\nVoici les données renseignées par l'utilisateur")
         print (f"nom : {nom}")
