@@ -1,3 +1,6 @@
+#Q7
+DOMAINES = ("Santé","Finance","Agriculture","Transport","Education")
+
 #Q5
 while True :
     print ("========================================")
@@ -14,7 +17,13 @@ while True :
         #Q3
         print ("Veuillez donner les métadonnées du dataset")
         nom = input("donner le nom : ")
-        domaine = input("donner le domaine : ")
+        while True :
+            domaine = input("donner le domaine : ")
+            if domaine in DOMAINES :
+                break
+            else :
+                print ("le domaine choisi n'est pas autorisé.")
+                a = input ("appuyer sur entrer pour réessayer")
         lignes = input("donner le nombre de lignes : ")
         lignes = int(lignes)
         colonnes = input("donner le nombre de colonnes : ")
@@ -26,13 +35,13 @@ while True :
 
         #Q6
         dataset = {
-            "nom" = nom,
-            "domaine" = domaine,
-            "lignes" = lignes,
-            "colonnes" = colonnes,
-            "taille_Mo" = taille_Mo,
-            "format_dts" = format_dts,
-            "public" = public,
+            "nom" : nom,
+            "domaine" : domaine,
+            "lignes" : lignes,
+            "colonnes" : colonnes,
+            "taille_Mo" : taille_Mo,
+            "format_dts" : format_dts,
+            "public" : public,
         }
 
         #Q4
@@ -54,7 +63,7 @@ while True :
     else :
         print ("Reponse invalide veullez réessayer")
 
-    print ("Appuyer sur entrer pour continuer")
+    a = input("Appuyer sur entrer pour continuer")
 
 
 print("A bientot !")
