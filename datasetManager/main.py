@@ -1,13 +1,18 @@
 #Q7
 DOMAINES = ("Santé","Finance","Agriculture","Transport","Education")
+#Q9
+datasets = []
 
 #Q5
 while True :
     print ("========================================")
     print ("1.Ajouter un dataset")
     print ("2.Afficher les datasets")
-    print ("3.Rechercher")
-    print ("4.Quitter")
+    print ("3.Trier")
+    print ("4.Rechercher")
+    print ("5.Modifier")
+    print ("6.Supprimer")
+    print ("7.Quitter")
     print ("========================================")
 
     reponse = input ()
@@ -17,6 +22,7 @@ while True :
         #Q3
         print ("Veuillez donner les métadonnées du dataset")
         nom = input("donner le nom : ")
+        #Q8
         while True :
             domaine = input("donner le domaine : ")
             if domaine in DOMAINES :
@@ -43,6 +49,8 @@ while True :
             "format_dts" : format_dts,
             "public" : public,
         }
+        #Q9
+        datasets.append(dataset)
 
         #Q4
         print ("\nVoici les données renseignées par l'utilisateur")
@@ -55,10 +63,124 @@ while True :
         print (f"public : {public}")
 
     elif reponse == 2 :
-        print ("Reponse = 2")
+        print ("Affichage des datasets")
+        if not datasets :
+            print ("Aucun datasets enregistrer")
+        else :
+            n = 1
+            for ds in datasets:
+                print (f"===Datasets {n}===")
+                n = n+1
+                for cle,valeur in ds.items() :
+                    print (f"{cle} : {valeur}")
     elif reponse == 3 :
-        print ("Reponse = 3")
+        print ("Trier les datasets par :")
+        print ("1.Nom")
+        print ("2.Domaine")
+        print ("3.Nombre de lignes")
+        print ("4.Nombre de colonnes")
+        print ("5.Taille")
+        choix_tri = input()
+        choix_tri = int(choix_tri)
+
+        if choix_tri == 1 :
+            datasets.sort(key=lambda d: d["nom"])
+            print ("Datasets triés par nom.")
+        elif choix_tri == 2 :
+            datasets.sort(key=lambda d: d["domaine"])
+            print ("Datasets triés par domaine.")
+        elif choix_tri == 3 :
+            datasets.sort(key=lambda d: d["lignes"])
+            print ("Datasets triés par nombre de lignes.")
+        elif choix_tri == 4 :
+            datasets.sort(key=lambda d: d["colonnes"])
+            print ("Datasets triés par nombre de colonnes.")
+        elif choix_tri == 5 :
+            datasets.sort(key=lambda d: d["taille_Mo"])
+            print ("Datasets triés par taille.")
+        else :
+            print ("Reponse invalide veullez réessayer")
+
     elif reponse == 4 :
+        print ("Recherche d'un dataset")
+        recherche = input("donner le nom du dataset à rechercher : ")
+        trouve = False
+        n = 1
+        for ds in datasets:
+            if recherche in ds["nom"] :
+                print (f"===Datasets {n}===")
+                for cle,valeur in ds.items() :
+                    print (f"{cle} : {valeur}")
+                trouve = True
+            n = n+1
+        if not trouve :
+            print ("Aucun dataset trouvé")
+
+    elif reponse == 5 :
+        print ("Modification d'un dataset")
+        if not datasets :
+            print ("Aucun datasets enregistrer")
+        else :
+            n = 1
+            for ds in datasets:
+                print (f"===Datasets {n}===")
+                n = n+1
+                for cle,valeur in ds.items() :
+                    print (f"{cle} : {valeur}")
+            index = input("donner le numéro du dataset à modifier : ")
+            index = int(index)
+            if index >= 1 and index <= len(datasets) :
+                print ("Veuillez donner les nouvelles métadonnées du dataset")
+                nom = input("donner le nom : ")
+                while True :
+                    domaine = input("donner le domaine : ")
+                    if domaine in DOMAINES :
+                        break
+                    else :
+                        print ("le domaine choisi n'est pas autorisé.")
+                        a = input ("appuyer sur entrer pour réessayer")
+                lignes = input("donner le nombre de lignes : ")
+                lignes = int(lignes)
+                colonnes = input("donner le nombre de colonnes : ")
+                colonnes = int(colonnes)
+                taille_Mo = input ("donner la taille en Mo : ")
+                taille_Mo = int(taille_Mo)
+                format_dts = input("preciser le format : ")
+                public = input("est elle public. repondre true pour vraie ou false pour faux : ")
+
+                datasets[index-1] = {
+                    "nom" : nom,
+                    "domaine" : domaine,
+                    "lignes" : lignes,
+                    "colonnes" : colonnes,
+                    "taille_Mo" : taille_Mo,
+                    "format_dts" : format_dts,
+                    "public" : public,
+                }
+                print ("Dataset modifié avec succès")
+            else :
+                print ("Numéro invalide")
+
+    elif reponse == 6 :
+        print ("Suppression d'un dataset")
+        if not datasets :
+            print ("Aucun datasets enregistrer")
+        else :
+            n = 1
+            for ds in datasets:
+                print (f"===Datasets {n}===")
+                n = n+1
+                for cle,valeur in ds.items() :
+                    print (f"{cle} : {valeur}")
+            index = input("donner le numéro du dataset à supprimer : ")
+            index = int(index)
+            if index >= 1 and index <= len(datasets) :
+                datasets.pop(index-1)
+                print ("Dataset supprimé avec succès")
+            else :
+                print ("Numéro invalide")
+
+    elif reponse == 7 :
         break
     else :
         print ("Reponse invalide veullez réessayer")
