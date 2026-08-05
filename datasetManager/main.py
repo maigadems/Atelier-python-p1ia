@@ -1,7 +1,12 @@
+import csv
+
 #Q7
 DOMAINES = ("Santé","Finance","Agriculture","Transport","Education")
 #Q9
 datasets = []
+
+FICHIER_CSV = "datasets.csv"
+CHAMPS = ["nom","domaine","lignes","colonnes","taille_Mo","format_dts","public"]
 
 #Q5
 while True :
@@ -13,13 +18,14 @@ while True :
     print ("5.Modifier")
     print ("6.Supprimer")
     print ("7.Statistiques")
-    print ("8.Quitter")
+    print ("8.Sauvegarder dans datasets.csv")
+    print ("9.Recharger depuis datasets.csv")
+    print ("10.Quitter")
     print ("========================================")
 
     reponse = input ()
-    reponse = int(reponse)
 
-    if reponse == 1 :
+    if reponse == "1" :
         #Q3
         print ("Veuillez donner les métadonnées du dataset")
         nom = input("donner le nom : ")
@@ -63,7 +69,7 @@ while True :
         print (f"format : {format_dts}")
         print (f"public : {public}")
 
-    elif reponse == 2 :
+    elif reponse == "2" :
         print ("Affichage des datasets")
         if not datasets :
             print ("Aucun datasets enregistrer")
@@ -74,7 +80,7 @@ while True :
                 n = n+1
                 for cle,valeur in ds.items() :
                     print (f"{cle} : {valeur}")
-    elif reponse == 3 :
+    elif reponse == "3" :
         print ("Trier les datasets par :")
         print ("1.Nom")
         print ("2.Domaine")
@@ -102,7 +108,7 @@ while True :
         else :
             print ("Reponse invalide veullez réessayer")
 
-    elif reponse == 4 :
+    elif reponse == "4" :
         print ("Recherche d'un dataset")
         recherche = input("donner le nom du dataset à rechercher : ")
         trouve = False
@@ -117,7 +123,7 @@ while True :
         if not trouve :
             print ("Aucun dataset trouvé")
 
-    elif reponse == 5 :
+    elif reponse == "5" :
         print ("Modification d'un dataset")
         if not datasets :
             print ("Aucun datasets enregistrer")
@@ -162,7 +168,7 @@ while True :
             else :
                 print ("Numéro invalide")
 
-    elif reponse == 6 :
+    elif reponse == "6" :
         print ("Suppression d'un dataset")
         if not datasets :
             print ("Aucun datasets enregistrer")
@@ -181,7 +187,7 @@ while True :
             else :
                 print ("Numéro invalide")
 
-    elif reponse == 7 :
+    elif reponse == "7" :
         print ("Statistiques")
         if not datasets :
             print ("Aucun datasets enregistrer")
@@ -206,7 +212,39 @@ while True :
                 nb_domaine = sum(1 for ds in datasets if ds["domaine"] == domaine)
                 print (f"  o {domaine} : {nb_domaine}")
 
-    elif reponse == 8 :
+    elif reponse == "8" :
+        with open(FICHIER_CSV, "w", newline="", encoding="utf-8") as f :
+            writer = csv.DictWriter(f, fieldnames=CHAMPS)
+            writer.writeheader()
+            for ds in datasets :
+                writer.writerow(ds)
+        print (f"Données sauvegardées dans {FICHIER_CSV}")
+
+    elif reponse == "9" :
+        try :
+            datasets_charges = []
+            with open(FICHIER_CSV, "r", newline="", encoding="utf-8") as f :
+                reader = csv.DictReader(f)
+                for ligne in reader :
+                    ligne["lignes"] = int(ligne["lignes"])
+                    ligne["colonnes"] = int(ligne["colonnes"])
+                    ligne["taille_Mo"] = int(ligne["taille_Mo"])
+                    datasets_charges.append(ligne)
+            datasets = datasets_charges
+            print (f"Données rechargées depuis {FICHIER_CSV}")
+            if not datasets :
+                print ("Aucun datasets enregistrer")
+            else :
+                n = 1
+                for ds in datasets:
+                    print (f"===Datasets {n}===")
+                    n = n+1
+                    for cle,valeur in ds.items() :
+                        print (f"{cle} : {valeur}")
+        except FileNotFoundError :
+            print (f"Le fichier {FICHIER_CSV} n'existe pas encore. Veuillez d'abord sauvegarder.")
+
+    elif reponse == "10" :
         break
     else :
         print ("Reponse invalide veullez réessayer")

@@ -1,0 +1,4 @@
+nom,domaine,lignes,colonnes,taille_Mo,format_dts,public
+dts1,Santé,20000,300,50,csv,faux
+dts2,Agriculture,35000,150,60,json,faux
+dts3,Santé,10000,400,200,100,true
