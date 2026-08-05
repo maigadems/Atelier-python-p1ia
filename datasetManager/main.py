@@ -8,6 +8,22 @@ datasets = []
 FICHIER_CSV = "datasets.csv"
 CHAMPS = ["nom","domaine","lignes","colonnes","taille_Mo","format_dts","public"]
 
+#Q13
+class DatasetIntrouvableError(Exception):
+    pass
+
+class FichierVideError(Exception):
+    pass
+
+#Q13
+def saisir_entier(message) :
+    while True :
+        valeur = input(message)
+        try :
+            return int(valeur)
+        except ValueError :
+            print ("Valeur invalide : veuillez saisir un nombre entier.")
+
 #Q5
 while True :
     print ("========================================")
@@ -37,12 +53,9 @@ while True :
             else :
                 print ("le domaine choisi n'est pas autorisé.")
                 a = input ("appuyer sur entrer pour réessayer")
-        lignes = input("donner le nombre de lignes : ")
-        lignes = int(lignes)
-        colonnes = input("donner le nombre de colonnes : ")
-        colonnes = int(colonnes)
-        taille_Mo = input ("donner la taille en Mo : ")
-        taille_Mo = int(taille_Mo)
+        lignes = saisir_entier("donner le nombre de lignes : ")
+        colonnes = saisir_entier("donner le nombre de colonnes : ")
+        taille_Mo = saisir_entier("donner la taille en Mo : ")
         format_dts = input("preciser le format : ")
         public = input("est elle public. repondre true pour vraie ou false pour faux : ")
 
@@ -87,8 +100,7 @@ while True :
         print ("3.Nombre de lignes")
         print ("4.Nombre de colonnes")
         print ("5.Taille")
-        choix_tri = input()
-        choix_tri = int(choix_tri)
+        choix_tri = saisir_entier("")
 
         if choix_tri == 1 :
             datasets.sort(key=lambda d: d["nom"])
@@ -111,17 +123,20 @@ while True :
     elif reponse == "4" :
         print ("Recherche d'un dataset")
         recherche = input("donner le nom du dataset à rechercher : ")
-        trouve = False
-        n = 1
-        for ds in datasets:
-            if recherche in ds["nom"] :
-                print (f"===Datasets {n}===")
-                for cle,valeur in ds.items() :
-                    print (f"{cle} : {valeur}")
-                trouve = True
-            n = n+1
-        if not trouve :
-            print ("Aucun dataset trouvé")
+        try :
+            trouve = False
+            n = 1
+            for ds in datasets:
+                if recherche in ds["nom"] :
+                    print (f"===Datasets {n}===")
+                    for cle,valeur in ds.items() :
+                        print (f"{cle} : {valeur}")
+                    trouve = True
+                n = n+1
+            if not trouve :
+                raise DatasetIntrouvableError(f"Aucun dataset ne correspond à '{recherche}'")
+        except DatasetIntrouvableError as e :
+            print (e)
 
     elif reponse == "5" :
         print ("Modification d'un dataset")
@@ -134,8 +149,7 @@ while True :
                 n = n+1
                 for cle,valeur in ds.items() :
                     print (f"{cle} : {valeur}")
-            index = input("donner le numéro du dataset à modifier : ")
-            index = int(index)
+            index = saisir_entier("donner le numéro du dataset à modifier : ")
             if index >= 1 and index <= len(datasets) :
                 print ("Veuillez donner les nouvelles métadonnées du dataset")
                 nom = input("donner le nom : ")
@@ -146,12 +160,9 @@ while True :
                     else :
                         print ("le domaine choisi n'est pas autorisé.")
                         a = input ("appuyer sur entrer pour réessayer")
-                lignes = input("donner le nombre de lignes : ")
-                lignes = int(lignes)
-                colonnes = input("donner le nombre de colonnes : ")
-                colonnes = int(colonnes)
-                taille_Mo = input ("donner la taille en Mo : ")
-                taille_Mo = int(taille_Mo)
+                lignes = saisir_entier("donner le nombre de lignes : ")
+                colonnes = saisir_entier("donner le nombre de colonnes : ")
+                taille_Mo = saisir_entier("donner la taille en Mo : ")
                 format_dts = input("preciser le format : ")
                 public = input("est elle public. repondre true pour vraie ou false pour faux : ")
 
@@ -179,8 +190,7 @@ while True :
                 n = n+1
                 for cle,valeur in ds.items() :
                     print (f"{cle} : {valeur}")
-            index = input("donner le numéro du dataset à supprimer : ")
-            index = int(index)
+            index = saisir_entier("donner le numéro du dataset à supprimer : ")
             if index >= 1 and index <= len(datasets) :
                 datasets.pop(index-1)
                 print ("Dataset supprimé avec succès")
@@ -225,6 +235,8 @@ while True :
             datasets_charges = []
             with open(FICHIER_CSV, "r", newline="", encoding="utf-8") as f :
                 reader = csv.DictReader(f)
+                if reader.fieldnames is None :
+                    raise FichierVideError(f"Le fichier {FICHIER_CSV} est vide.")
                 for ligne in reader :
                     ligne["lignes"] = int(ligne["lignes"])
                     ligne["colonnes"] = int(ligne["colonnes"])
@@ -243,6 +255,10 @@ while True :
                         print (f"{cle} : {valeur}")
         except FileNotFoundError :
             print (f"Le fichier {FICHIER_CSV} n'existe pas encore. Veuillez d'abord sauvegarder.")
+        except FichierVideError as e :
+            print (e)
+        except ValueError :
+            print (f"Le fichier {FICHIER_CSV} contient des données invalides (nombre attendu). Rechargement annulé.")
 
     elif reponse == "10" :
         break
