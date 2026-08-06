@@ -1,0 +1,29 @@
+[
+  {
+    "nom": "dts1",
+    "domaine": "Santé",
+    "lignes": 20000,
+    "colonnes": 300,
+    "taille_Mo": 50,
+    "format_dts": "csv",
+    "public": "faux"
+  },
+  {
+    "nom": "dts2",
+    "domaine": "Agriculture",
+    "lignes": 35000,
+    "colonnes": 150,
+    "taille_Mo": 60,
+    "format_dts": "json",
+    "public": "faux"
+  },
+  {
+    "nom": "dts3",
+    "domaine": "Santé",
+    "lignes": 10000,
+    "colonnes": 400,
+    "taille_Mo": 200,
+    "format_dts": "100",
+    "public": "true"
+  }
+]
